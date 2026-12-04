@@ -231,7 +231,45 @@ def get_papers_for_query(cfg, now, query):
                      'pdf': 'https://arxiv.org/pdf/' + raw_id})
     return rows
 
-def get_crossref_papers(cfg, now, track):
+def venue_key(name):
+    return re.sub(r'[^a-z0-9]+', ' ', name.lower().replace('&', ' and ')).strip()
+
+
+UTD_JOURNALS = {venue_key(n) for n in (
+    'The Accounting Review', 'Journal of Accounting and Economics', 'Journal of Accounting Research',
+    'Journal of Finance', 'The Journal of Finance', 'Journal of Financial Economics', 'The Review of Financial Studies',
+    'Information Systems Research', 'INFORMS Journal on Computing', 'Journal on Computing', 'MIS Quarterly',
+    'Journal of Consumer Research', 'Journal of Marketing', 'Journal of Marketing Research', 'Marketing Science',
+    'Management Science', 'Operations Research', 'Journal of Operations Management',
+    'Manufacturing and Service Operations Management', 'Production and Operations Management',
+    'Academy of Management Journal', 'Academy of Management Review', 'Administrative Science Quarterly',
+    'Organization Science', 'Journal of International Business Studies', 'Strategic Management Journal')}
+CCF_JOURNALS = {venue_key(n) for n in (
+    'Artificial Intelligence', 'IEEE Transactions on Pattern Analysis and Machine Intelligence',
+    'International Journal of Computer Vision', 'Journal of Machine Learning Research')}
+SPECIALIST_JOURNALS = {venue_key(n) for n in (
+    'Nature Neuroscience', 'Nature Biomedical Engineering', 'Nature Machine Intelligence', 'Journal of Neural Engineering',
+    'IEEE Transactions on Biomedical Engineering', 'IEEE Transactions on Neural Systems and Rehabilitation Engineering',
+    'IEEE Journal of Biomedical and Health Informatics', 'European Journal of Operational Research',
+    'Transportation Research Part E Logistics and Transportation Review', 'Decision Support Systems')}
+
+
+def venue_quality(item):
+    venue = (item.get('container-title') or [''])[0]
+    key = venue_key(venue)
+    typ = item.get('type', '')
+    if typ == 'journal-article':
+        if key in UTD_JOURNALS: return 3, 'UTD-24期刊', venue
+        if key in CCF_JOURNALS: return 3, 'CCF-A期刊', venue
+        if key in SPECIALIST_JOURNALS: return 2, '重点专业期刊', venue
+    if typ == 'proceedings-article':
+        event = venue_key(item.get('event', {}).get('name', '') + ' ' + venue)
+        if re.search(r'\b(?:chi|cscw|neurips|icml|aaai|ijcai|acl|cvpr|iccv)\b', event) or any(x in event for x in ('conference on human factors in computing systems', 'conference on computer supported cooperative work', 'conference on neural information processing systems', 'international conference on machine learning', 'annual meeting of the association for computational linguistics')):
+            return 2, '重点会议候选（长文类型及CCF-A资格待核验）', venue
+    return (1 if typ in ('journal-article', 'proceedings-article') else 0), '其他正式来源' if typ in ('journal-article', 'proceedings-article') else '发表状态待核验', venue
+
+
+def get_crossref_papers(cfg, now, track, targeted=False, conference=False):
     # Independent publisher-deposited metadata; only records with abstracts.
     queries = {
         'eeg_bci': 'EEG brain computer interface transfer learning calibration',
@@ -239,11 +277,17 @@ def get_crossref_papers(cfg, now, track):
         'human_ai': 'human AI interaction trust reliance decision making',
     }
     today = now.date()
-    start = today - dt.timedelta(days=cfg['lookback_days'])
+    start = today - dt.timedelta(days=30)
+    journal_filter = ''
+    if targeted:
+        # Relevant UTD journal print ISSNs; repeated ISSN filters are alternatives.
+        issns = ['0025-1909', '0030-364X', '1523-4614', '1059-1478', '1047-7047', '0276-7783', '1091-9856', '0272-6963']
+        journal_filter = ',' + ','.join('issn:' + x for x in issns)
     params = urllib.parse.urlencode({
         'query.bibliographic': queries[track['id']],
-        'filter': f'from-pub-date:{start},until-pub-date:{today},has-abstract:true',
+        'filter': f'from-pub-date:{start},until-pub-date:{today},has-abstract:true' + journal_filter,
         'rows': 25,
+        **({'query.container-title': 'Proceedings of the CHI Conference on Human Factors in Computing Systems' if track['id'] == 'human_ai' else 'Proceedings of the International Conference on Machine Learning'} if conference else {}),
     })
     raw, _ = fetch('https://api.crossref.org/works?' + params, max_retries=2)
     rows = []
@@ -257,11 +301,15 @@ def get_crossref_papers(cfg, now, track):
         day = dt.date(*parts)
         if not start <= day <= today:
             continue
+        rank, quality, venue = venue_quality(item)
+        if day < today - dt.timedelta(days=cfg['lookback_days']) and rank < 2:
+            continue
         url = 'https://doi.org/' + urllib.parse.quote(doi, safe='/')
         rows.append({'id': 'doi:' + doi.lower(), 'english': title,
                      'abstract': abstract[:2400], 'date': day.isoformat(),
                      'authors': ', '.join(' '.join(filter(None, [a.get('given'), a.get('family')])) for a in item.get('author', [])),
-                     'url': url, 'pdf': '', 'status': 'Crossref 元数据与出版方摘要（未核验全文）'})
+                     'url': url, 'pdf': '', 'venue': venue, 'quality_rank': rank,
+                     'status': (venue + ' · ' if venue else '') + quality + ' · 出版方摘要（未核验全文）'})
     return rows
 
 def get_papers(cfg, now):
@@ -279,7 +327,21 @@ def get_papers(cfg, now):
         except Exception as e:
             failures.append(track['name'] + ' (Crossref)')
             print('Crossref unavailable:', track['name'], type(e).__name__)
-        for row in found[:cfg.get('paper_candidates_per_track', 20)]:
+        if track['id'] != 'eeg_bci':
+            try:
+                found += get_crossref_papers(cfg, now, track, targeted=True)
+            except Exception as e:
+                failures.append(track['name'] + ' (UTD定向)')
+                print('UTD search unavailable:', track['name'], type(e).__name__)
+        if track['id'] in ('eeg_bci', 'human_ai'):
+            try:
+                found += get_crossref_papers(cfg, now, track, conference=True)
+            except Exception as e:
+                failures.append(track['name'] + ' (重点会议定向)')
+                print('Conference search unavailable:', track['name'], type(e).__name__)
+        found.sort(key=lambda row: (row.get('quality_rank', 0), row['date']), reverse=True)
+        unique = list({row['id']: row for row in reversed(found)}.values())[::-1]
+        for row in unique[:cfg.get('paper_candidates_per_track', 20)]:
             key = re.sub(r'v\d+$', '', row['id'])
             if key in by_id:
                 by_id[key]['candidate_tracks'].append(track['name'])
@@ -331,9 +393,13 @@ def build_brief(old, generated, candidates, consulted, cfg, today):
         row = {k: src[k] for k in ('english', 'authors', 'date', 'url', 'pdf')}
         row.update({k: p[k] for k in ('tag', 'title', 'summary', 'takeaway')})
         row['status'] = src.get('status', 'arXiv 预印本；本程序未核验同行评议或录用状态')
-        if dt.date.fromisoformat(src['date']) < today - dt.timedelta(days=2):
+        if dt.date.fromisoformat(src['date']) < today - dt.timedelta(days=cfg['lookback_days']):
+            row['tag'] += ' · 背景补读（近30天）'
+        elif dt.date.fromisoformat(src['date']) < today - dt.timedelta(days=2):
             row['tag'] += ' · 近期补读'
+        row['quality_rank'] = src.get('quality_rank', 0)
         papers.append(row)
+    papers.sort(key=lambda row: (row['quality_rank'], row['date']), reverse=True)
     notes = []
     same_focus = old.get('researchFocusVersion') == cfg['research_focus_version']
     if not news:
@@ -383,7 +449,7 @@ def main():
             '只返回满足schema的JSON。news和papers的tag必须从以下主线名逐字选择：'
             + '、'.join(t['name'] for t in cfg['research_tracks'])
             + f'。资讯目标{cfg["news_target"]}条、上限{cfg["news_limit"]}；论文各方向目标2–4篇、总上限{cfg["paper_limit"]}。'
-            '候选track仅为检索线索，必须依据内容复核。只根据给定材料，不声称联网搜索或读过论文全文。'
+            '候选track仅为检索线索，必须依据内容复核。优先选择质量分3的UTD-24/CCF-A期刊和分2重点来源，确保强相关；分0预印本仅在真正有价值时少量补充。会议长文资格待核验不可写成CCF-A论文。只根据给定材料，不声称联网搜索或读过论文全文。'
             '资讯date和url逐字复制候选；papers的id逐字复制候选。summary为120–220字中文，包含问题、方法、证据和局限；'
             '论文takeaway写成“研究连接：…；研究启发（编辑建议）：…；证据缺口：…”，启发具体到状态/决策/目标/约束或实验。'
             '只有摘要时明确“仅摘要可得”，不要编造完整方法、数据量、数字或因果结论。无强相关内容返回空数组。'),
@@ -409,7 +475,7 @@ def main():
     if not any(any((urllib.parse.urlsplit(n.get('company_url') or n['url']).hostname or '').endswith(d) for d in cfg['bci_domains']) for n in generated['news']):
         out['paperNote'] += ' 本次未选出可核实的近一周脑机接口公司公告。'
     if paper_failures: out['paperNote'] += ' 论文检索失败：' + '、'.join(paper_failures) + '。'
-    out['paperNote'] += ' 自动论文源为arXiv与Crossref出版元数据，不能代表管理/运筹期刊全覆盖。'
+    out['paperNote'] += ' 论文优先UTD-24、CCF-A及重点专业来源；近30天高质量成果可作背景补读。会议长文资格待核验；自动论文源为arXiv与Crossref，覆盖不完整。'
     if failures: out['paperNote'] += f' 本次{len(failures)}个来源入口暂不可用。'
     tmp = ROOT / 'brief.json.tmp'
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n')
