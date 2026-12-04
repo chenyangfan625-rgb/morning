@@ -1,7 +1,7 @@
 {
   "model": "deepseek-flash",
-  "news_limit": 12,
-  "paper_limit": 8,
+  "news_limit": 9,
+  "paper_limit": 12,
   "lookback_days": 7,
   "official_domains": [
     "openai.com",
@@ -18,16 +18,16 @@
     "neuralink.com",
     "synchron.com",
     "precisionneuro.io",
-    "paradromics.com"
+    "paradromics.com",
+    "jdcorporateblog.com",
+    "ir.jd.com"
   ],
   "topics": [
-    "大模型、智能体和人机协作",
-    "OpenAI及其他公司API、Token价格、缓存计费、额度、上下文窗口和速率限制调整",
-    "AI芯片、机器人及重要产品发布",
-    "Neuralink、Synchron、Precision Neuroscience、Paradromics等脑机接口公司的研究和产品动态"
+    "EEG数据利用与脑机接口：真实采集、已有用户标注迁移与合成数据的联合配置及信息价值",
+    "灾害下电商共享库存：正常消费、消费者购买捐赠与企业捐赠，社会价值/商业收益/服务公平及需求变化",
+    "Human–AI interaction：建议采纳、信任与依赖、解释/谄媚/情感性AI、动态偏好与干预策略"
   ],
-  "arxiv_query": "(cat:cs.AI OR cat:cs.CL OR cat:cs.HC OR cat:cs.MA) AND (all:\"large language model\" OR all:\"human AI\" OR all:agent)",
-  "arxiv_max_results": 50,
+  "arxiv_max_results": 35,
   "news_sources": [
     {
       "type": "rss",
@@ -77,9 +77,13 @@
       "type": "html",
       "url": "https://www.microsoft.com/en-us/ai/blog/",
       "article_pattern": "^/en-us/ai/blog/[0-9]{4}/"
+    },
+    {
+      "type": "rss",
+      "url": "https://jdcorporateblog.com/feed/"
     }
   ],
-  "news_target": 10,
+  "news_target": 6,
   "articles_per_source": 16,
   "candidate_limit": 36,
   "bci_domains": [
@@ -91,5 +95,25 @@
   "release_domains": [
     "globenewswire.com",
     "businesswire.com"
+  ],
+  "paper_candidates_per_track": 20,
+  "research_focus_version": "2026-12-three-tracks-v1",
+  "research_tracks": [
+    {
+      "id": "eeg_bci",
+      "name": "EEG与脑机接口",
+      "arxiv_query": "(all:EEG OR all:electroencephalography OR all:\"brain computer interface\" OR all:\"brain-computer interface\") AND (all:\"transfer learning\" OR all:\"domain adaptation\" OR all:\"few shot\" OR all:synthetic OR all:calibration OR all:\"active learning\" OR all:\"foundation model\" OR all:decoding)"
+    },
+    {
+      "id": "disaster_inventory",
+      "name": "应急库存与公平",
+      "arxiv_query": "(all:disaster OR all:humanitarian OR all:\"emergency logistics\" OR all:\"disaster relief\") AND (all:inventory OR all:allocation OR all:donation OR all:\"demand estimation\" OR all:\"demand forecasting\" OR all:fairness OR all:\"supply chain\")"
+    },
+    {
+      "id": "human_ai",
+      "name": "人机交互与决策",
+      "arxiv_query": "(all:\"human AI\" OR all:\"human-AI\" OR all:\"AI advice\" OR all:\"AI assistant\" OR all:\"AI companion\") AND (all:reliance OR all:trust OR all:sycophancy OR all:explainability OR all:preference OR all:\"decision making\" OR all:\"cognitive offloading\" OR all:intervention)"
+    }
   ]
 }
+
