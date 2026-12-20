@@ -1,5 +1,5 @@
 {
-  "updatedDate": "2026-12-19",
+  "updatedDate": "2026-12-20",
   "paperNote": "AI辅助研究速读；研究启发为编辑建议。论文日期为arXiv首次提交日期或Crossref出版日期，近期补读单独标注。 资讯回看最近7天，目标6条、最多9条；不足时按实际核实数量展示。官网定向抓取覆盖有限。 本次未选出可核实的近一周脑机接口公司公告。 论文优先UTD-24、CCF-A及重点专业来源；近30天高质量成果可作背景补读。会议长文资格待核验；自动论文源为arXiv与Crossref，覆盖不完整。 本次1个来源入口暂不可用。",
   "scheduleLabel": "GitHub 自动晨读 · 北京时间约 08:17 更新（可能延迟）",
   "news": [
@@ -8,7 +8,7 @@
       "date": "2026-12-15",
       "source": "OpenAI",
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research | OpenAI",
-      "summary": "OpenAI发布内部研究博客称，AI agent在科研中越来越多承担研究设计决策，研究者未必理解这些决策。报告对研究人员就近期Codex会话中agent行为做选择题测量：对自评最重要的决策，正确判断agent做了什么的比例为51%，随机基线为33%。该材料属公司自述与内部调查，非同行评议，样本、题目设计和代表性未充分说明，不能据此推断一般人机协作绩效。",
+      "summary": "OpenAI发布对agent参与研究时人类监督的内部测量：排除批量流程后，Codex研究设计决策数4—11月增16倍、流量增8倍；研究者对自评最重要决策的agent行为选择正确率51%，随机基线33%，并指出研究者难以理解agent决策与系统细节。局限为OpenAI内部材料、样本与测验设计未在节选给出，不能外推为普遍人类-AI依赖结论。",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
       "company_url": "https://openai.com/index/human-oversight-of-ai-research"
     }
@@ -22,8 +22,8 @@
       "pdf": "",
       "tag": "应急库存与公平 · 背景补读（近30天）",
       "title": "Robustness of Online Inventory Balancing to Inventory Shocks",
-      "summary": "问题是在线资源分配中供给库存受外生和内生冲击，经典库存平衡策略可能失效。方法提出带库存冲击的在线组合规划模型，区分外生冲击与分配耦合的内生冲击，设计Batched Inventory Balancing并用随机原始-对偶分析界竞争比。摘要称适当参数下竞争比渐近最优，初始库存增大时趋近1-1/e，无冲击时与库存平衡竞争比一致；原库存平衡在新模型中不再最优。限制是理论模型、非灾害电商实证，且仅摘要可得。",
-      "takeaway": "研究连接：可映射灾害下共享库存受补货中断、转运和三类订单占用冲击时的多仓多SKU在线配给。研究启发（编辑建议）：状态含各仓/SKU库存、在途补货和冲击类型；决策为订单接受、库存保留与转运；目标含商业收益、短缺损失和公平加权；约束库存非负并区分消费者购买捐赠、企业出资捐赠和普通订单责任；用竞争比或滚动随机规划评估最差地区。证据缺口：需核对冲击概率/对抗设定、是否允许保留库存、需求异质性和公平约束扩展；仅摘要。",
+      "summary": "【Operations Research，UTD-24，2026-12-10】研究在线选品与库存平衡在库存冲击下的稳健性，区分外生供给冲击和分配耦合的内生库存减少，提出Batched Inventory Balancing并用随机原始-对偶分析竞争比；摘要称适当参数下竞争比渐近最优并趋近(1-1/e)。局限为一般在线分配、非灾害多订单共享库存，仅摘要可得。",
+      "takeaway": "研究连接：对应灾害中三类订单共用多仓SKU时的库存配给、保留与转运，库存冲击可映射道路中断/补货延迟；研究启发（编辑建议）：在MDP/在线分配中把可观测冲击、补货提前期和订单类型作状态，设公平/最低保障率约束，比较IB与BIB及最差地区绩效；证据缺口：摘要未给需求分布假设、类订单收入成本差异和公平约束，需核全文。",
       "status": "Operations Research · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
@@ -35,8 +35,8 @@
       "pdf": "",
       "tag": "人机交互与决策 · 背景补读（近30天）",
       "title": "The Narrative AI Advantage? A Field Experiment on AI-Augmented Evaluations of Early-Stage Innovations",
-      "summary": "问题：AI生成叙事解释如何影响人类在主观组织决策中的判断。方法开展实地实验，228名评估者筛选48份真实提交，比较人类单独评估、黑箱LLM推荐、同一推荐加叙事解释，并以独立专家基准评判。摘要称黑箱推荐提高决策质量，叙事解释未提高但诱导更高合规；叙事造成不对称合规，评估者更倾向跟随拒绝建议，增加假阴性，机制是叙事取代独立验证、抑制有效否决。限制是单一创新筛选场景且仅摘要可得。",
-      "takeaway": "研究连接：直接对应AI建议采纳、适当依赖、可解释性，以及解释可能损害独立判断。研究启发（编辑建议）：状态含AI建议、解释有无、任务难度和评估者置信；决策为采纳、否决或复核；目标含决策质量、假阴性率与独立判断；实验设解释类型和对称性对照，记录合规与复核行为。证据缺口：需核对解释质量、评估者专业度、长期学习与信任恢复；仅摘要，不能推断所有解释均无效。",
+      "summary": "【Management Science，UTD-24，2026-12-07】在228名评估者筛选48个真实创新项目的现场实验中，比较纯人工、黑箱LLM建议及附叙事解释的LLM建议；摘要称黑箱建议提升决策质量，叙事解释虽提高遵从却不改善质量，并因更易跟随拒绝建议而增加假阴性。局限为创新筛选场景、解释类型有限，仅摘要可得。",
+      "takeaway": "研究连接：对应AI建议采纳、过度依赖与解释是否替代独立验证，也连接动态偏好适应中的建议权重；研究启发（编辑建议）：建立HMM/状态空间模型区分当期遵从与独立判断，设置解释、建议方向和错误成本，比较接受/拒绝阈值及长期能力；证据缺口：摘要未给机制测量细节、评估者异质性和长期效应，因果路径需核全文。",
       "status": "Management Science · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
@@ -48,9 +48,22 @@
       "pdf": "",
       "tag": "人机交互与决策 · 背景补读（近30天）",
       "title": "Bots With Empathy: Reactance Against Emotion-Aware AI Agents In Customer Service",
-      "summary": "问题：服务失败后，聊天机器人表达共情是否与人类共情产生不同的服务评价。方法依据心理逆反理论，提出共情机器人触发顾客逆反，降低能力与温暖感知，进而降低服务评价，并用三项实验检验。摘要称结果支持逆反到能力感知的路径，温暖感知证据混合；说明情感AI的共情表达可能引发顾客逆反。限制是服务失败场景、仅摘要可得，未报告长期偏好改变或重复交互中的信任恢复。",
-      "takeaway": "研究连接：对应情感性AI/拟人化、信任校准，以及系统何时表达共情、解释或保持克制。研究启发（编辑建议）：状态含服务失败、AI共情表达、用户逆反和能力感知；决策为表达或不表达共情、解释深度或转人工；目标含服务评价、信任与干预成本；实验可操纵共情强度、错误归因和重复失败。证据缺口：需核对实验样本、效应量、文化差异和长期依赖；仅摘要。",
+      "summary": "【MIS Quarterly，UTD-24，2026-12-01】研究服务失败后聊天机器人表达共情是否如人类共情一样修复评价，基于心理逆反提出共情AI可能触发逆反并损害能力/温暖感知；三项实验支持经逆反与能力的路径，温暖证据混合。局限为实验场景和摘要未给样本细节，仅摘要可得。",
+      "takeaway": "研究连接：对应情感性AI、拟人化、信任校准及何时解释/保持沉默，服务失败后的AI回应是关键干预点；研究启发（编辑建议）：在POMDP/MDP中将用户逆反状态、AI共情强度和能力信号作状态/动作，目标含服务评价、信任与自主性，检验错误后恢复；证据缺口：摘要未给样本量、效应量、受试者构成和实际客服部署，需核全文。",
       "status": "MIS Quarterly · UTD-24期刊 · 出版方摘要（未核验全文）",
+      "quality_rank": 3
+    },
+    {
+      "english": "Joint Assortment Planning and Inventory Control Under General Choice Models",
+      "authors": "Qiaochu Fu, Woonghee Tim Huh, Yanzhi Li, Tongwen Wu",
+      "date": "2026-11-26",
+      "url": "https://doi.org/10.1287/opre.2025.1654",
+      "pdf": "",
+      "tag": "应急库存与公平 · 背景补读（近30天）",
+      "title": "Joint Assortment Planning and Inventory Control Under General Choice Models",
+      "summary": "【Operations Research，UTD-24，2026-11-26】研究顾客替代下的动态品种规划与库存控制，针对一般选择模型和随机需求，结合流体松弛与静态分配算法给出常数因子近似；摘要称在多项Logit下保证至少0.25的最优期望收入，优于此前约0.194，且容量较大或确定性/泊松到达时保证更强。局限为一般零售、非灾害多订单共享，仅摘要可得。",
+      "takeaway": "研究连接：对应灾害下多SKU共享库存的品种组合、替代与补货决策，可处理捐赠包/商业订单共用SKU的替代；研究启发（编辑建议）：在库存约束和公平/最低保障率下联合选品与补货，把订单类型作为需求类，比较替代模型与静态/动态策略；证据缺口：摘要未给灾害需求、多仓耦合、收入成本区分和公平约束，需核全文。",
+      "status": "Operations Research · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
     {
@@ -61,8 +74,8 @@
       "pdf": "",
       "tag": "人机交互与决策 · 背景补读（近30天）",
       "title": "Understanding the Prompting Effects of Chain-of-Thought on Human Collaboration with Generative AI",
-      "summary": "问题：在生成式AI界面呈现思维链是否提升用户对模型能力的信任，任务难度如何调节。方法基于启发式-系统式模型，提出思维链存在与质量通过透明度、诊断性和认知负荷影响信任，并开展系列在线实验。摘要称高质量思维链在高低难度都提升能力信任；高难度下主要经认知负荷，低难度下经透明度或诊断性；低质量思维链仅在低难度且用户仔细加工时降低对错误输出的信任，高难度下反而经透明度放大信任。限制是在线实验且仅摘要可得。",
-      "takeaway": "研究连接：对应可解释性/不确定性信息呈现、信任校准与系统何时展示解释。研究启发（编辑建议）：状态含思维链质量、任务难度和用户加工模式；决策为展示或隐藏思维链、解释深度；目标为正确依赖而非信任最大化；实验设思维链质量×难度×加工方式，测后续采纳与复核。证据缺口：需核对样本、任务类型、长期依赖与去技能化；仅摘要，不能把主观信任等同正确依赖。",
+      "summary": "【Information Systems Research，UTD-24，2026-11-24】研究在生成式AI界面呈现思维链（CoT）如何影响用户对AI能力的信任，基于启发式-系统式模型区分透明度、诊断性与认知负荷路径，并按任务难度检验。系列在线实验称高质量CoT稳定提升信任；高难度下主要经认知负荷，低难度下经透明度/诊断性，低质量CoT效应依难度和加工方式而异。仅摘要可得。",
+      "takeaway": "研究连接：对应可解释性/不确定性呈现、信任校准与适当依赖，可连接用户动态偏好与干预时机；研究启发（编辑建议）：把任务难度、CoT质量、用户加工方式作为状态/处理，测量信任与实际正确率、复核行为和长期能力，区分主观信任与正确依赖；证据缺口：摘要未给样本量、效应量、任务设置和是否长期，需核全文。",
       "status": "Information Systems Research · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
@@ -74,8 +87,8 @@
       "pdf": "",
       "tag": "应急库存与公平 · 背景补读（近30天）",
       "title": "Proximity-Based Delivery Policies: Efficiency, Coverage, and Fairness",
-      "summary": "问题：按距离优先配送可降低平均延迟，但远距离客户等待更久，引发覆盖与公平问题。方法比较邻近优先配送与先到先服务，并提出激励相容的邻近优先政策：近客付费优先、远客获得延迟补偿；另用实证数据做迷你案例。摘要称该政策无需增加配送员即可降低平均延迟，并可将公平恢复到接近先到先服务水平，同时保留效率、扩大需求与消费者剩余，尤其在中等密度和中等延迟敏感市场。限制是并非灾害场景，公平以等待和补偿衡量；仅摘要可得。",
-      "takeaway": "研究连接：直接对应灾害下配送能力受限时社会价值、商业收益与服务公平的权衡，以及公平约束和Pareto前沿。研究启发（编辑建议）：状态含订单距离、等待时间、区域脆弱性；决策为优先级、补偿/价格和容量分配；目标可设效率、剥夺成本与最差地区等待上限；约束预算和激励相容。证据缺口：需核对公平定义、弱势群体权重、灾害需求时空变化与补偿资金来源；仅摘要，案例不能直接外推灾时电商共享库存。",
+      "summary": "【Management Science，UTD-24，2026-11-23】研究即时配送中按距离优先的PBD与先到先服务FCFS的效率和公平权衡，提出激励相容IP机制：近距付费优先、远距获补偿；摘要称可在不增骑手下降低平均延迟并恢复公平、扩大需求，且有迷你案例。局限为配送场景，非灾害多类库存，仅摘要可得。",
+      "takeaway": "研究连接：服务公平、覆盖与远距/弱势地区等待差异可迁移到灾害订单履约和多仓分配；研究启发（编辑建议）：将距离/受灾程度、订单类型（商业/捐赠/企业捐赠）作为分配权重与补偿约束，建立效率-公平Pareto前沿并检验需求变化；证据缺口：摘要未给实证数据规模、平台案例细节与库存耦合，需核全文。",
       "status": "Management Science · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
@@ -87,23 +100,23 @@
       "pdf": "",
       "tag": "应急库存与公平 · 背景补读（近30天）",
       "title": "Estimating censored demand in family planning supply chains: Forecast accuracy, inventory implications, and public health outcomes",
-      "summary": "问题：缺货和服务中断使需求被删失，预测产生偏倚并形成缺货循环。方法提出截断保形卡尔曼滤波，将Tobit卡尔曼滤波与保形预测结合，区分缺货造成的部分删失和中断/未收到库存造成的完全删失，动态膨胀过程噪声并生成无分布预测区间。摘要称在合成与科特迪瓦家庭计划项目真实数据上，点预测和概率预测均优于基准，并改善下游库存与产品可得性。限制是非灾害电商场景，且仅摘要可得。",
-      "takeaway": "研究连接：直接对应灾害需求中订单/销量不等于真实需求、缺货与道路阻断造成删失或不可观测缺口。研究启发（编辑建议）：状态含真实需求、库存、缺货指示和补货中断；观测为销量/订单；用删失观测模型联动补货与配给决策；目标为降低短缺损失和公平覆盖；约束区分消费者购买捐赠、企业捐赠与商业订单。证据缺口：需核对删失机制假设、数据频率、多SKU/多仓扩展和灾害场景适用性；仅摘要。",
+      "summary": "【Production and Operations Management，UTD-24，2026-11-20】针对缺货/服务中断导致的删失需求，提出截断保形卡尔曼滤波（TCKF），区分部分删失与完全删失并动态膨胀过程噪声，生成无分布预测区间；在合成与科特迪瓦计划生育供应链数据上报告预测与库存绩效改善。局限为计划生育场景、全文未核验，仅摘要可得。",
+      "takeaway": "研究连接：直接对应灾害订单/销量不等于真实需求、缺货与断路造成删失或不可观测缺口；研究启发（编辑建议）：把缺货指示、服务中断、到货延迟作为删失机制状态，联合估计真实需求与库存/履约，比较删失修正前后最低保障率和公平约束；证据缺口：摘要未给删失比例、因果识别、平台订单与捐赠订单区分，需核全文。",
       "status": "Production and Operations Management · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
     {
-      "english": "Disaster relief prioritization in the royal Thai air force’s survival bag distribution: a humanitarian approach",
-      "authors": "Supavadee Leelayuth, Paveena Chaovalitwongse, Tartat Mokkhamakkul, Paul T.W. Lee",
-      "date": "2026-12-18",
-      "url": "https://doi.org/10.1108/jilt-08-2026-0138",
+      "english": "Dual Active Learning for Reinforcement Learning from Human Feedback",
+      "authors": "Pangpang Liu, Chengchun Shi, Will Wei Sun",
+      "date": "2026-11-20",
+      "url": "https://doi.org/10.1287/opre.2025.1837",
       "pdf": "",
-      "tag": "应急库存与公平",
-      "title": "Disaster relief prioritization in the royal Thai air force’s survival bag distribution: a humanitarian approach",
-      "summary": "问题：泰国灾害生存包分发缺乏系统优先排序，主要凭经验和受灾人数，未反映实际困难。方法建立九项受灾区排序标准，用AHP确定权重、TOPSIS排序；数据来自19位专家的多阶段半结构访谈，并应用于2022年泰国洪水案例。摘要称自给能力、脆弱受害者比例和灾害影响持续时间权重最高；排序较现行做法更贴近受灾区困难与紧急需求。限制是专家主观权重、单国案例，未直接建模库存共享或电商订单；仅摘要可得。",
-      "takeaway": "研究连接：对应灾害下救援包、最差地区/弱势群体公平约束与优先配给。研究启发（编辑建议）：可将排序分数作为共享库存配给中的公平或剥夺成本权重；决策为多仓多SKU救援包分配；目标含脆弱群体覆盖、响应时间和短缺损失；约束库存、运输中断并区分订单来源。证据缺口：需核对专家权重稳健性、实际发放数据、到货延迟和需求重复申报；仅摘要，不能直接证明救援成效。",
-      "status": "Journal of International Logistics and Trade · 其他正式来源 · 出版方摘要（未核验全文）",
-      "quality_rank": 1
+      "tag": "人机交互与决策 · 背景补读（近30天）",
+      "title": "Dual Active Learning for Reinforcement Learning from Human Feedback",
+      "summary": "【Operations Research，UTD-24，2026-11-20】将RLHF对齐建模为离线强化学习，受D-最优设计启发提出同时选择对话与人类教师的双主动奖励学习算法，再用悲观RL求解；摘要称奖励估计渐近最小广义方差，给定样本预算T下策略次优性为O(1/√T)，并报告模拟与大模型实验。局限为对齐任务、人类教师模型假设，仅摘要可得。",
+      "takeaway": "研究连接：对应系统何时提问/向谁提问、教师专长与标注预算，可迁移到人机协作中的主动询问和干预成本；研究启发（编辑建议）：把用户专长、可靠性、对话信息量和疲劳作状态，设计选择教师/问题的bandit或最优实验设计，目标为决策性能而非采纳率；证据缺口：摘要未给教师异质性、真实人类实验、疲劳与停止准则，需核全文。",
+      "status": "Operations Research · UTD-24期刊 · 出版方摘要（未核验全文）",
+      "quality_rank": 3
     },
     {
       "english": "EEG microstate sequences as potential Brain–Computer Interface triggers derived from motor imagery classification",
@@ -111,38 +124,12 @@
       "date": "2026-12-17",
       "url": "https://doi.org/10.3389/fnhum.2026.1971412",
       "pdf": "",
-      "tag": "EEG与脑机接口",
+      "tag": "EEG与脑机接口 · 近期补读",
       "title": "EEG microstate sequences as potential Brain–Computer Interface triggers derived from motor imagery classification",
-      "summary": "研究以EEG微状态序列作为左右手运动想象离线分类输入，探索其作为BCI触发的潜力。方法采用LSTM自编码器与稠密网络组成的半监督架构，比较两步分别训练与端到端训练，并考察迁移学习中目标受试者标注数据量对分类的影响。摘要称该方法可提取微状态序列特征用于同受试者同会话分类；用目标受试者标注数据适应源模型后平均准确率约89%，约2500个训练窗口可达80%。限制是离线、同会话，未报告跨会话、最差受试者与同预算比较；仅摘要可得，期刊非UTD-24/CCF-A。",
-      "takeaway": "研究连接：直接对应有限预算下跨用户源数据与目标用户少量标注种子的联合配置，以及迁移/域适应和采集停止。研究启发（编辑建议）：可把标注窗口数作为采集预算状态，比较合成数据、其他用户数据、目标用户种子数据与追加真实采集的边际增益；目标设为达到阈值准确率的最少目标标注，约束用户疲劳和跨会话泛化；实验须留出受试者/会话并做同预算比较。证据缺口：仅摘要，需核对预处理、目标受试者数据划分、生成器是否接触测试用户、最差用户表现与统计不确定性。",
+      "summary": "【Frontiers in Human Neuroscience，2026-12-17】研究将EEG微状态序列用于左右手运动想象离线分类，以LSTM自编码器加稠密网络比较分步与端到端训练，并考察目标被试标注量对迁移学习的影响。摘要称源模型经目标被试标注适配后平均准确率约89%，约2500个训练窗口可达80%；局限为离线、被试内会话内、样本与统计细节未核验，仅摘要可得。",
+      "takeaway": "研究连接：直接对应有限预算下跨用户源模型与目标新用户少量标注种子的联合配置，尤其运动想象BCI校准负担；研究启发（编辑建议）：把目标用户标注预算、源模型质量、微状态窗口数设为状态/约束，比较继续采集与停止准则，并报告最差被试和留出会话；证据缺口：摘要未给跨受试者划分、独立会话隔离、同预算基线与生成器是否见测试用户，需核全文。",
       "status": "Frontiers in Human Neuroscience · 其他正式来源 · 出版方摘要（未核验全文）",
       "quality_rank": 1
-    },
-    {
-      "english": "When artificial intelligence gets it wrong: expectation confirmation, trust erosion, and reliance in algorithmic decision-making",
-      "authors": "Jun-Phil Uhm, Minkyu Kim, Soojung Park, Minjeong Kwak, Seunghyeon Moon, Kwonhyeon Kang",
-      "date": "2026-12-14",
-      "url": "https://doi.org/10.3389/fpsyg.2026.1973138",
-      "pdf": "",
-      "tag": "人机交互与决策 · 近期补读",
-      "title": "When artificial intelligence gets it wrong: expectation confirmation, trust erosion, and reliance in algorithmic decision-making",
-      "summary": "问题：相同错误归因AI或人类是否引发不同错误后反应，以及AI失败评价与后续依赖的关系。方法用两个独立Prolific样本研究：研究1以220人组间实验比较相同错误归因AI或人类；研究2以300名仅见AI错误者检验期望确认、信任侵蚀与依赖意愿的关联。摘要称AI归因错误导致更低期望确认、更大信任侵蚀和更低依赖意愿；研究2发现低期望确认经信任侵蚀与低依赖意愿相关。限制是未建立因果心理序列且仅摘要可得。",
-      "takeaway": "研究连接：直接对应错误后信任恢复、适当依赖与人机反复交互中的信任校准。研究启发（编辑建议）：状态含错误归因、期望确认、信任和依赖；决策为是否继续使用、复核或转人工；目标含长期绩效、适当依赖和恢复成本；实验可设错误后解释、补偿与重复任务。证据缺口：需核对样本代表性、测量效度、长期动态和实际采纳行为；摘要明确未建立因果序列。",
-      "status": "Frontiers in Psychology · 其他正式来源 · 出版方摘要（未核验全文）",
-      "quality_rank": 1
-    },
-    {
-      "english": "Robust stochastic optimization for staged road restoration and post-disaster relief transportation",
-      "authors": "Bicong Wang, Zhen Yang, Yantong Li",
-      "date": "2026-12-15",
-      "url": "https://arxiv.org/abs/2612.25413v1",
-      "pdf": "https://arxiv.org/pdf/2612.25413v1",
-      "tag": "应急库存与公平 · 近期补读",
-      "title": "Robust stochastic optimization for staged road restoration and post-disaster relief transportation",
-      "summary": "问题：灾后救援依赖道路容量，现有研究常简化修复过程或过早把不可用容量纳入早期决策，可能产生不可行计划。方法提出灾害级鲁棒随机模型，整合灾前准备、修复前调度、修复材料集结、道路修复与后续服务，修复后容量由分阶段材料流和节点分配约束决定，并用嵌套分解精确算法求解。摘要称忽略修复时序或材料守恒会产生无效计划；相对确定性和平均严重度基线，能保障关键供应、降低尾部追索成本并使服务退化更平缓。限制是预印本、未核验全文。",
-      "takeaway": "研究连接：对应灾害下物流中断、补货与转运，以及道路容量恢复对共享库存履约的耦合。研究启发（编辑建议）：状态含道路容量、修复材料、库存与在途；决策为准备、调拨、修复和配送；目标最小化短缺、尾部成本与响应时间；约束容量仅修复后可用并满足材料守恒。证据缺口：需核对场景生成、概率数据、电商订单流和公平目标；预印本仅摘要，不能当作已发表证据。",
-      "status": "arXiv 预印本；本程序未核验同行评议或录用状态",
-      "quality_rank": 0
     }
   ],
   "researchFocusVersion": "2026-12-three-tracks-v1"
