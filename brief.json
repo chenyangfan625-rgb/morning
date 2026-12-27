@@ -1,5 +1,5 @@
 {
-  "updatedDate": "2026-12-26",
+  "updatedDate": "2026-12-27",
   "paperNote": "AI辅助研究速读；研究启发为编辑建议。论文日期为arXiv首次提交日期或Crossref出版日期，近期补读单独标注。 资讯回看最近7天，目标6条、最多9条；不足时按实际核实数量展示。官网定向抓取覆盖有限。 论文优先UTD-24、CCF-A及重点专业来源；近30天高质量成果可作背景补读。会议长文资格待核验；自动论文源为arXiv与Crossref，覆盖不完整。 本次1个来源入口暂不可用。",
   "scheduleLabel": "GitHub 自动晨读 · 北京时间约 08:17 更新（可能延迟）",
   "news": [
@@ -8,25 +8,12 @@
       "date": "2026-12-23",
       "source": "Neuralink",
       "title": "Neuralink Completes First Surgery of LINK Pivotal Study | Updates | Neuralink",
-      "summary": "Neuralink公司更新（2026-12-23）称LINK关键性研究首例ALS受试者完成植入，手术由迈阿密大学团队实施；该站点此前已完成10例早期可行性植入。公司自述，属于关键性人体试验阶段，未给出独立疗效或安全性数据；这是侵入式植入进展，不能直接当作头皮EEG校准负担下降的证据。",
+      "summary": "Neuralink宣布LINK关键性研究首例ALS受试者完成植入，手术由迈阿密大学团队实施，此前该中心已完成10例早期可行性植入。公司称研究探索意念控制电脑以恢复日常独立性，试验登记号NCT07990801。属公司自述的介入式BCI临床阶段，尚无独立疗效/安全性验证，不能外推为头皮EEG证据。",
       "url": "https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study",
       "company_url": "https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study"
     }
   ],
   "papers": [
-    {
-      "english": "The Workplace Generative AI Usage Divide: A Genetics-Informed Cognitive and Metacognitive Account",
-      "authors": "Shuhua Sun, Shiyang Gong, Yinliang (Ricky) Tan",
-      "date": "2026-12-15",
-      "url": "https://doi.org/10.1287/isre.2025.2709",
-      "pdf": "",
-      "tag": "人机交互与决策 · 背景补读（近30天）",
-      "title": "The Workplace Generative AI Usage Divide: A Genetics-Informed Cognitive and Metacognitive Account",
-      "summary": "Information Systems Research（2026-12-15；UTD-24；仅摘要可得）结合遗传数据、问卷和21个月使用日志，解释员工生成式AI使用差异：把使用视为不确定性判断，高教育员工更觉不可信而少用，战略思维者更知何处可用而多用，遗传分数仅弱关联。作者反对用遗传识别用户，建议提供任务可靠性信息与验证实践。限制是观测性，难识别偏好改变与因果。",
-      "takeaway": "研究连接：对应人在反复使用中如何判断AI可靠性、何时验证，以及使用差异而非仅采纳率。研究启发（编辑建议）：状态为任务可靠性线索、专长匹配、验证行为与使用频率，决策为使用/验证/培训/提示，目标为知情使用与能力保持，约束隐私和公平；实验可操纵可靠性信息与验证提示并追踪日志。证据缺口：需核对遗传数据伦理、观测因果、日志定义及长期偏好塑造是否可识别。",
-      "status": "Information Systems Research · UTD-24期刊 · 出版方摘要（未核验全文）",
-      "quality_rank": 3
-    },
     {
       "english": "Robustness of Online Inventory Balancing to Inventory Shocks",
       "authors": "Yiding Feng, Rad Niazadeh, Amin Saberi",
@@ -35,22 +22,9 @@
       "pdf": "",
       "tag": "应急库存与公平 · 背景补读（近30天）",
       "title": "Robustness of Online Inventory Balancing to Inventory Shocks",
-      "summary": "Operations Research（2026-12-10；UTD-24；仅摘要可得）研究在线组合/库存分配遭遇外生供给增加与分配耦联恢复造成的内生库存冲击，提出批量库存平衡BIB及随机原始对偶分析，竞争比随初始库存增大趋近(1-1/e)且无冲击时退化为IB。它直接刻画库存非单调波动；限制是模型非灾害多渠道订单，公平约束与消费者/企业捐赠订单区分尚未纳入。",
-      "takeaway": "研究连接：对应多类订单共同占用多仓库存时的在线配给、保留与补货，以及灾害造成的供给/恢复冲击。研究启发（编辑建议）：状态为各SKU库存、恢复剩余时间、需求类型与地区，决策为分配、保留、转运或批量补货，目标可写为收入/履约加短缺损失与最差地区公平，约束库存冲击、容量与响应时间；实验比较BIB类策略与贪心、预留策略。证据缺口：需核对模型能否区分消费者购买捐赠、企业出资捐赠和商业订单，以及公平约束的纳入。",
+      "summary": "Operations Research（2026-12-10，UTD-24，背景补读/非本周，仅摘要可得）研究在线 assortments 中供给侧库存冲击：外生冲击使库存不可预测增加，分配耦合的内生冲击在使用后延迟调整，形成非单调波动。提出批次库存平衡（BIB）与随机原始-对偶分析，竞争比在初始库存大时趋于(1−1/e)，并给出参数化形式；无冲击时与经典IB一致。",
+      "takeaway": "研究连接：对应灾害平台多仓共享库存在补货延迟、捐赠潮与配送中断下的在线配给。研究启发（编辑建议）：状态含各SKU库存、在途/冲击与剩余期，决策为批次保留、转运或释放给不同订单类；目标可扩展为收入加短缺/公平惩罚；约束含库存非负与服务下限。证据缺口：仅摘要；模型未区分消费者购买捐赠、企业捐赠与普通订单，也未处理公平/最差地区约束。",
       "status": "Operations Research · UTD-24期刊 · 出版方摘要（未核验全文）",
-      "quality_rank": 3
-    },
-    {
-      "english": "Facade of Trust: The Impact of Adopting AI-Enhanced Profile Pictures on Trust",
-      "authors": "Sijia Ma, Tao Lu, Chong (Alex) Wang, Xiaoquan (Michael) Zhang",
-      "date": "2026-12-09",
-      "url": "https://doi.org/10.1287/isre.2023.0431",
-      "pdf": "",
-      "tag": "人机交互与决策 · 背景补读（近30天）",
-      "title": "Facade of Trust: The Impact of Adopting AI-Enhanced Profile Pictures on Trust",
-      "summary": "Information Systems Research（2026-12-09；UTD-24；仅摘要可得）用信任游戏实验研究AI美颜/虚拟妆头像如何影响信任：使用增强头像的发送者更不信任他人、返还更少，接收端增强头像者更可信、返还更多，双方均增强时抵消；机制涉及感知风险，并发现性别差异。它连接AI呈现、信任校准与披露；限制是实验情境外推、长期关系和实际平台效果待核验。",
-      "takeaway": "研究连接：对应AI呈现如何改变信任与后续行为，以及平台是否披露AI增强。研究启发（编辑建议）：状态为头像增强、感知风险、信任与双方均增强，决策为是否披露/增强，目标为信任校准与社会福利，约束平台信息；实验做双方增强×披露×性别。证据缺口：需核对样本、信任游戏外部效度、长期关系与真实平台效果。",
-      "status": "Information Systems Research · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
     {
@@ -61,9 +35,22 @@
       "pdf": "",
       "tag": "人机交互与决策 · 背景补读（近30天）",
       "title": "The Narrative AI Advantage? A Field Experiment on AI-Augmented Evaluations of Early-Stage Innovations",
-      "summary": "Management Science（2026-12-07；UTD-24；仅摘要可得）现场实验让228名评估者筛选48项真实早期创新，比较人类、黑箱LLM建议及LLM加叙事解释，并以独立专家为基准。黑箱建议提高决策质量，叙事解释虽提高遵从却不提高质量，且不成比例追随拒绝、增加假阴性，机制是抑制独立验证和有效推翻。限制是单一筛选任务与专家基准。",
-      "takeaway": "研究连接：直接对应AI建议权重、解释何时帮助或伤害适当依赖，以及错误后是否保留人类推翻权。研究启发（编辑建议）：状态为建议方向、解释呈现、评估者独立信号与验证时间，决策为采纳/推翻/是否要求验证，目标为决策质量加独立判断和干预成本，约束时间与认知负荷；实验用建议正确性×解释×角色设计，记录推翻与假阴性。证据缺口：需核对专家基准、随机化、外部效度和长期能力/去技能化。",
+      "summary": "Management Science（2026-12-07，UTD-24，背景补读/非本周，仅摘要可得）与228名评估者筛选48项真实早期创新的现场实验，比较纯人工、黑箱LLM建议及附叙事解释的建议。以独立专家为基准，黑箱建议提升决策质量，叙事解释虽提高遵从却未提升质量，因不对称遵从拒绝建议、增加假阴性；机制是叙事替代独立核验。",
+      "takeaway": "研究连接：对应人机动态决策中的解释、建议权重、适当依赖与自主性。研究启发（编辑建议）：状态含评估者先验、AI建议与解释呈现，决策为接受/覆盖/复核；目标是长期决策质量与独立判断，而非采纳率；实验需设置错误AI建议与拒绝/接受非对称对照。证据缺口：仅摘要；现场实验领域为创新筛选，需检验长期学习、错误后信任恢复与不同解释形式。",
       "status": "Management Science · UTD-24期刊 · 出版方摘要（未核验全文）",
+      "quality_rank": 3
+    },
+    {
+      "english": "Pure exploration for multiproduct pricing with approximate demand models",
+      "authors": "Solon Sun, Cong Shi",
+      "date": "2026-12-02",
+      "url": "https://doi.org/10.1177/10591478261515494",
+      "pdf": "",
+      "tag": "应急库存与公平 · 背景补读（近30天）",
+      "title": "Pure exploration for multiproduct pricing with approximate demand models",
+      "summary": "Production and Operations Management（2026-12-02，UTD-24，背景补读/非本周，仅摘要可得）研究未知需求、产品交互与资源可行性下的多产品定价纯探索：以固定置信度识别近优可行价格，最少化需求观测。提出轮次淘汰算法，结合自适应低维需求表示、实验设计与可行性感知置信界；给出样本复杂度及下界，并用半合成零售数据检验。",
+      "takeaway": "研究连接：对应共享库存下多订单类需求未知时的在线分配与需求学习。研究启发（编辑建议）：把订单类/地区作为多产品，状态为需求后验与库存，决策为试验性配给或保留；目标为固定服务保障下最少样本达到近优可行配置；约束含库存与最低保障率。证据缺口：仅摘要；未含灾害非平稳、库存冲击、公平约束与三类订单成本差异。",
+      "status": "Production and Operations Management · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
     {
@@ -74,22 +61,9 @@
       "pdf": "",
       "tag": "人机交互与决策 · 背景补读（近30天）",
       "title": "Bots With Empathy: Reactance Against Emotion-Aware AI Agents In Customer Service",
-      "summary": "MIS Quarterly（2026-12-01；UTD-24；仅摘要可得）研究服务失败后聊天机器人表达共情是否引发顾客心理逆反，并区分能力与温暖感知；三项实验支持共情机器人经逆反降低能力感知、进而降低服务评价，温暖的证据混合。它直接触及情感性AI、拟人化与适当依赖；限制是只摘要，长期信任恢复、文化差异和效应量需核对。",
-      "takeaway": "研究连接：对应情感性AI、拟人化与信任校准，说明AI表达共情可能触发逆反而非提高采纳。研究启发（编辑建议）：状态为共情表达、逆反、感知能力/温暖与失败严重度，决策为AI是否表达共情、解释或交还人工，目标为服务评价加自主性和干预成本，约束服务失败场景；实验比较AI/人类共情、披露与交还选项。证据缺口：需核对样本、效应量、文化差异、长期信任恢复及温暖路径的混合证据。",
+      "summary": "MIS Quarterly（2026-12-01，UTD-24，背景补读/非本周，仅摘要可得）研究服务失败后聊天机器人表达共情的影响，扩展心理抗拒文献，提出情感AI可能触发顾客抗拒并降低能力/温暖感知。三项实验支持经抗拒与能力感知的路径，温暖证据混合；表明拟人化/情感性AI并非必然提升服务评价。",
+      "takeaway": "研究连接：对应人机交互中的情感AI、信任/抗拒与AI建议接受。研究启发（编辑建议）：状态含顾客抗拒与能力/温暖信念，决策为AI是否表达共情、转人工或解释；目标含服务评价与长期信任，而非即时满意度；对照人-机共情与错误后恢复。证据缺口：仅摘要；实验情境为客服失败，需检验反复交互中的偏好改变、依赖校准与跨文化差异。",
       "status": "MIS Quarterly · UTD-24期刊 · 出版方摘要（未核验全文）",
-      "quality_rank": 3
-    },
-    {
-      "english": "Joint Assortment Planning and Inventory Control Under General Choice Models",
-      "authors": "Qiaochu Fu, Woonghee Tim Huh, Yanzhi Li, Tongwen Wu",
-      "date": "2026-11-26",
-      "url": "https://doi.org/10.1287/opre.2025.1654",
-      "pdf": "",
-      "tag": "应急库存与公平 · 背景补读（近30天）",
-      "title": "Joint Assortment Planning and Inventory Control Under General Choice Models",
-      "summary": "Operations Research（2026-11-26；UTD-24；仅摘要可得）研究一般选择模型与随机需求下联合选品和库存控制，顾客会在缺货时替代；用流体松弛与静态分配给出多项式时间常数因子近似，MNL下至少0.25最优期望收入，Markov链与MNL混合等也有保证。限制是非灾场景，未区分普通订单、消费者购买捐赠与企业捐赠，公平和短缺损失需另建。",
-      "takeaway": "研究连接：对应多SKU共享库存下的选品、替代与库存控制，可启发救援包与商业SKU共用仓网时的组合决策。研究启发（编辑建议）：状态为库存、缺货与选择模型参数，决策为选品/保留/补货，目标为期望收入或社会价值减短缺损失，约束SKU容量与最低保障率；可将订单类型作为选择分层并加公平约束，对照单类需求模型。证据缺口：需核对全文的随机需求、替代结构、非灾外推及是否支持订单类型区分。",
-      "status": "Operations Research · UTD-24期刊 · 出版方摘要（未核验全文）",
       "quality_rank": 3
     },
     {
@@ -100,9 +74,35 @@
       "pdf": "",
       "tag": "应急库存与公平",
       "title": "Evaluating the risk of centralized vs decentralized strategies in humanitarian facility location and inventory management under link disruption",
-      "summary": "Journal of Humanitarian Logistics and Supply Chain Management（2026-12-25；其他正式来源，非UTD-24/CCF-A；仅摘要可得）以马尔可夫链和可靠性理论量化人道设施间链路中断概率并转为提前出发天数，再嵌入二值线性优化比较集中与分散选址库存；莫苏尔检查站案例显示中断升运输成本，分散需更多趟次和库存。限制是只摘要、案例外推和公平指标不足。",
-      "takeaway": "研究连接：对应灾害链路中断下集中/分散共享库存、设施选址与提前期决策。研究启发（编辑建议）：状态为链路可用概率、提前出发天数、库存与地区需求，决策为选址、库存配置、转运与出发时点，目标为运输/缺货成本加响应时间和最差地区保障，约束容量与中断；可把消费者捐赠订单和企业捐赠订单作为不同优先层。证据缺口：需核对公平指标、需求数据、随机性刻画及莫苏尔案例外推。",
+      "summary": "Journal of Humanitarian Logistics and Supply Chain Management（2026-12-25，仅摘要可得）研究连接中断下人道设施选址与库存。先用马尔可夫链与可靠性理论把中断概率转为提前发运天数，再嵌入二元线性优化，比较集中式与分散式网络；以伊拉克摩苏尔检查站中断为案例，发现中断概率上升推高运输成本，分散式需更多趟次与库存。",
+      "takeaway": "研究连接：对应灾害下多仓、多SKU共享库存与物流中断的补货/转运决策。研究启发（编辑建议）：状态含链路可靠性与提前期，决策为设施启用、提前发运与库存分配；目标可加入响应时间、最低保障率与最差地区；对照集中式/分散式及公平约束。证据缺口：仅摘要；案例未区分消费者购买捐赠、企业出资捐赠与普通订单，也缺服务公平与弱势群体口径。",
       "status": "Journal of Humanitarian Logistics and Supply Chain Management · 其他正式来源 · 出版方摘要（未核验全文）",
+      "quality_rank": 1
+    },
+    {
+      "english": "Learning the Limits: How Communicating System Limitations Shapes Mental Models, Trust, and Acceptance in Conditionally Automated Driving Systems",
+      "authors": "Sarah Schwindt-Drews, Janette Loch, Bettina Abendroth",
+      "date": "2026-12-24",
+      "url": "https://doi.org/10.1177/00187208261516455",
+      "pdf": "",
+      "tag": "人机交互与决策 · 近期补读",
+      "title": "Learning the Limits: How Communicating System Limitations Shapes Mental Models, Trust, and Acceptance in Conditionally Automated Driving Systems",
+      "summary": "Human Factors（2026-12-24，仅摘要可得）以36名未接触条件自动驾驶的驾驶者为对象，2×2混合设计比较仅介绍功能/操作与额外说明系统局限的视频。两组心理模型准确性均提升，说明局限组提升更大；信任、不信任与满意度无显著差异，且仅功能组感知有用性下降，提示局限沟通未必损害接受度。",
+      "takeaway": "研究连接：对应系统何时披露局限、如何校准信任与适当依赖。研究启发（编辑建议）：状态含心理模型准确性与信任校准，决策为是否披露局限、以何种频率/形式；目标是适当依赖与安全使用，而非单纯接受度；实验可加入错误后信任恢复与反复交互。证据缺口：仅摘要；样本36人、首次使用前视频干预，缺长期行为与真实依赖指标。",
+      "status": "Human Factors: The Journal of the Human Factors and Ergonomics Society · 其他正式来源 · 出版方摘要（未核验全文）",
+      "quality_rank": 1
+    },
+    {
+      "english": "Comparing Explanatory and Exploratory Explainable User Interfaces for AI-Supported Clinical Decision-Making: A Within-Subjects Mixed Methods Study With Health Care Professionals",
+      "authors": "Kent Fredriksdotter, Alejandro Kuratomi Hernandez, Luis Quintero",
+      "date": "2026-12-23",
+      "url": "https://doi.org/10.2196/104490",
+      "pdf": "",
+      "tag": "人机交互与决策 · 近期补读",
+      "title": "Comparing Explanatory and Exploratory Explainable User Interfaces for AI-Supported Clinical Decision-Making: A Within-Subjects Mixed Methods Study With Health Care Professionals",
+      "summary": "JMIR Human Factors（2026-12-23，仅摘要可得）以17名临床人员开展受试者内混合方法研究，比较解释型与探索型可解释界面用于脓毒症风险决策，每例含2个正确与1个错误AI预测。解释型界面可用性更高、认知负荷更低、任务更快；两种界面均出现自动化偏差，解释型总体适当怀疑更高，错误预测下准确率下降，经验调节明显。",
+      "takeaway": "研究连接：对应何时解释、如何呈现不确定性与错误后依赖校准。研究启发（编辑建议）：状态含用户专长、AI正确性与解释类型，决策为采纳/质疑/复核；目标是适当依赖与错误识别，而非采纳率或满意度；实验需预设错误AI预测、测量自动化偏差与长期学习。证据缺口：仅摘要；样本17人、单系统脓毒症场景，需在重复交互中检验信任恢复与因果机制。",
+      "status": "JMIR Human Factors · 其他正式来源 · 出版方摘要（未核验全文）",
       "quality_rank": 1
     },
     {
@@ -113,8 +113,8 @@
       "pdf": "",
       "tag": "应急库存与公平 · 近期补读",
       "title": "Bridging Procedural Compliance and Maslahah: Equity and Accountability in Disaster Relief Logistics at BPBD Tanjung Jabung Timur",
-      "summary": "Social Science Academic（2026-12-21；其他正式来源，非UTD-24/CCF-A；仅摘要可得）对印尼Tanjung Jabung Timur灾害管理机构做定性单案例，访谈10–15名知情人并结合观察与文档，分析分发流程中的公平与问责。发现流程合规但对脆弱群体反应式照护、核验滞后、公开披露与申诉不足，建议灾前脆弱登记和最低交接记录。限制为单案例、无量化结果，难直接识别库存机制。",
-      "takeaway": "研究连接：对应灾害分发中的公平、问责与需求/交付记录可观测性，补充库存模型的执行与披露约束。研究启发（编辑建议）：状态可含脆弱性登记、受益核验状态、交接记录完整度与公开披露，决策为优先级、披露和申诉处理，目标为公平加问责，约束记录质量与信息延迟；实验比较灾前脆弱登记与最低交接记录对最差群体保障的影响。证据缺口：需核对定性样本、编码与是否能与库存/订单数据连接。",
+      "summary": "Social Science Academic（2026-12-21，仅摘要可得）以印尼Tanjung Jabung Timur减灾机构为单案例，访谈10–15名知情人并观察/文档分析灾害救济物流。五阶段流程虽符合国家指南，但手工记录、受益人核验滞后、对脆弱群体被动响应、交接文档不均、公开披露有限且缺申诉渠道，造成公平与问责缺口；仅属定性案例。",
+      "takeaway": "研究连接：对应共享库存与多目标中的服务公平、弱势群体保障与履约责任透明度。研究启发（编辑建议）：把灾前脆弱性登记、交接记录与公开披露作为状态/约束，决策为优先配给与披露；目标含最低保障率、最差地区与可问责性；实验可比较有无申诉/披露机制。证据缺口：仅摘要；单案例定性、无库存与需求数据，不能证明配给机制因果效果。",
       "status": "Social Science Academic · 其他正式来源 · 出版方摘要（未核验全文）",
       "quality_rank": 1
     },
@@ -126,8 +126,8 @@
       "pdf": "",
       "tag": "EEG与脑机接口 · 近期补读",
       "title": "Predictive value of sensorimotor EEG activity during brain-computer interface therapy after stroke",
-      "summary": "Communications Medicine（2026-12-20；其他正式来源，非UTD-24/CCF-A，正式类型待核验；仅摘要可得）回顾79例卒中患者BCI治疗早晚期运动想象EEG，用交叉验证模型预测功能状态、想象手、半球与治疗时点；留出患者相关最高约0.68，患手想象和病侧mu/beta最稳定，并显示治疗相关变化。限制为单中心回顾、需独立队列，不能据此断言因果或最优采集预算。",
-      "takeaway": "研究连接：对应目标用户个体化推断与跨会话变化，说明少量目标会话EEG可预测功能状态但需独立留出验证。研究启发（编辑建议）：状态为功能评分、会话阶段与半球活动，决策为是否追加采集/校准或调整BCI训练，目标为个体预测误差加采集成本，约束最差患者与标签时点；实验按患者留出并设不同种子/会话预算。证据缺口：需核对79例单中心、功能评分时点、会话隔离、调参泄漏与独立队列验证。",
+      "summary": "Communications Medicine（2026-12-20，仅摘要可得）回顾性分析79名卒中患者BCI治疗早/晚期运动想象EEG，用交叉验证机器学习检验ERD/ERS能否预测功能状态、想象手、半球与治疗时点。结果显示可预测留出患者功能状态（r最高0.68），患手想象及病灶侧mu/beta最稳定，并区分治疗阶段；作者称需独立队列验证。",
+      "takeaway": "研究连接：对应EEG主线中目标用户少量标注与跨会话/跨受试者泛化的个体化标记问题。研究启发（编辑建议）：可把治疗时点与半球作为状态，建立分层预测/主动采样策略；目标是同等采集预算下最大化留出患者最差表现；对照需含群体模型、目标个体校准与混合模型。证据缺口：仅摘要；回顾性设计且独立队列未验证，样本与预处理细节不明，缺成本敏感采集实验。",
       "status": "Communications Medicine · 其他正式来源 · 出版方摘要（未核验全文）",
       "quality_rank": 1
     },
@@ -137,10 +137,10 @@
       "date": "2026-12-24",
       "url": "https://arxiv.org/abs/2612.40910v1",
       "pdf": "https://arxiv.org/pdf/2612.40910v1",
-      "tag": "EEG与脑机接口",
+      "tag": "EEG与脑机接口 · 近期补读",
       "title": "Rest, Identity, or Artefact? Auditing What EEG Workload Classifiers Learn on STEW",
-      "summary": "arXiv预印本（2026-12-24，rank0，未经同行评审；仅摘要可得）审计STEW工作负荷分类：随机窗口改留一受试者后休息/任务准确率下降，2秒窗口可高准确识别受试者，伪迹通道保留大量高于随机准确率，测试数据归一化会利用50/50平衡。作者建议按受试者评估、条件感知基线与校准归一化；限制是任务非运动想象，需核对预注册与伪迹控制。",
-      "takeaway": "研究连接：直接服务于跨受试者/跨会话评估与目标用户校准数据预算，提醒把受试者身份、休息状态和伪迹从任务信号中分离。研究启发（编辑建议）：状态可含受试者身份、伪迹水平与条件先验，决策为采集多少休息校准、是否按受试者归一化或剔除通道，目标为最差受试者准确率与校准成本，约束类别不平衡和伪迹；实验做留一受试者×校准预算×类先验变化。证据缺口：需核对STEW任务到运动想象的外推、预注册、分类器与伪迹剔除细节。",
+      "summary": "arXiv预印本（2612.40910v1，2026-12-24，仅摘要可得）按预注册协议审计STEW工作负荷EEG分类。随机窗切分改为留一受试者后，静息/任务准确率下降6–17点至0.75–0.78；单个2秒窗识别受试者最高0.96，三级工作负荷在LOSO下不如仅分静息/任务基线；伪迹相关特征保留多数超机会准确率，测试数据归一化会利用50/50平衡。",
+      "takeaway": "研究连接：直接对应EEG数据配置中的留出受试者、会话/试次隔离、泄漏与校准数据设计。研究启发（编辑建议）：把受试者身份与状态作为混杂状态，约束归一化只能用训练/校准统计；在同预算下比较随机切分、LOSO与30秒校准，目标是最差受试者准确率与校准成本。证据缺口：仅摘要；STEW单一任务/数据集，需在BCI IV 2a/2b等运动想象上复核伪迹控制与类不平衡。",
       "status": "arXiv 预印本；本程序未核验同行评议或录用状态",
       "quality_rank": 0
     },
@@ -152,8 +152,8 @@
       "pdf": "https://arxiv.org/pdf/2612.38557v1",
       "tag": "EEG与脑机接口 · 近期补读",
       "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
-      "summary": "arXiv预印本（2026-12-23，rank0，未经同行评审；仅摘要可得）用单癫痫中心8352患者约25万小时临床EEG预训练通用层级视觉Transformer，并以5万小时生成阵发性EEG扩充；在21个未见公开任务冻结评估，平均平衡准确率略高于REVE，生成数据对癫痫发作区分增益与真实过采样相当。限制为单中心、预印本，生成器是否见过测试用户及跨机构泛化需核验。",
-      "takeaway": "研究连接：对应合成数据、其他已有用户临床数据与目标任务真实采集的联合配置，尤其合成稀有事件的价值与身份隐私。研究启发（编辑建议）：状态为真实/合成样本比例、稀有事件覆盖与患者身份可分性，决策为生成多少、是否过采样真实、是否追加目标标注，目标为罕见类性能与隐私/成本，约束生成器未见测试用户和质量门控；对照真实过采样与纯合成。证据缺口：需核对生成器训练数据、任务泄漏、独立机构验证与临床可用性。",
+      "summary": "arXiv预印本（2612.38557v1，2026-12-23，仅摘要可得）在单个癫痫中心约25万小时临床EEG（8352名患者）上预训练通用分层视觉Transformer；EPI-300K再加入5万小时生成阵发性EEG。冻结评估21个未见公开任务，平均平衡准确率略高于REVE；生成数据使癫痫发作判别AUROC提高0.053，效果接近对真实事件过采样，且编码的患者身份更少。",
+      "takeaway": "研究连接：对应合成数据、真实稀有事件与跨用户预训练信息的配置比较。研究启发（编辑建议）：把稀有事件比例设为状态/资源约束，决策为生成合成样本或追加真实采集；目标为同事件预算下最大化发作判别并抑制身份泄漏；对照含真实过采样与不加权。证据缺口：仅摘要且为预印本；单中心临床EEG，需在多中心、运动想象/头皮BCI与目标用户少样本条件下验证生成质量门控与负迁移。",
       "status": "arXiv 预印本；本程序未核验同行评议或录用状态",
       "quality_rank": 0
     },
@@ -165,8 +165,8 @@
       "pdf": "https://arxiv.org/pdf/2612.37154v1",
       "tag": "EEG与脑机接口 · 近期补读",
       "title": "Efficient Adaptation of EEG Foundation Models: Exact Subspace Bayes and Calibrated Fusion",
-      "summary": "arXiv预印本（2026-12-22，rank0，未经同行评审；仅摘要可得）针对EEG基础模型高维多token特征在跨会话少样本适配中的校准与内存问题，提出冻结嵌入下的精确子空间贝叶斯LDA、低秩流式近似、时间平均、后验融合与弃权，并在多个MI/睡眠数据集报告提升。编辑关注其把跨用户预训练表征与目标用户少量标注解耦；限制是预印本、任务与数据独立性需核验。",
-      "takeaway": "研究连接：对应目标新用户少量标注种子与跨用户EEG基础模型表征的联合配置，也涉及合成/源模型与目标校准的融合。研究启发（编辑建议）：可设状态为会话偏移、后验不确定性与每用户标注数，决策为是否追加真实采集、选哪个源模型/头、是否后验融合或弃权，目标为标签预算与采集成本下的最差用户错误/校准，约束留出受试者与会话隔离；对照仅目标LDA、仅源模型、随机种子。证据缺口：需核验全文中的留出受试者、调参泄漏、生成器是否见测试用户及同预算比较。",
+      "summary": "arXiv预印本（2612.37154v1，2026-12-22，仅摘要可得）研究冻结EEG基础模型嵌入的跨会话少样本适配：用降维QR的精确子空间贝叶斯LDA、时间平均、校准融合、风险控制弃权与坏导移除，避免反向传播。在多个MI受试者与6个骨干上，时间平均和融合提升少样本表现，8–30Hz TS/CSP仍在窄带MI领先而基础模型在睡眠任务更强。",
+      "takeaway": "研究连接：对应有限预算下跨用户预训练信息与目标用户少量标注的联合配置。研究启发（编辑建议）：状态设为目标会话后验/协方差与校准预算，决策为继续采集、融合源模型或弃权；目标为同预算下最小化最差受试者误差与ECE；约束含内存/推理时延。证据缺口：仅摘要且为预印本；需在BCI IV 2a/2b同预算复现，并检验生成器是否见过测试用户及独立会话隔离。",
       "status": "arXiv 预印本；本程序未核验同行评议或录用状态",
       "quality_rank": 0
     }
